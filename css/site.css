@@ -644,3 +644,14 @@ header.hero .wall{position:absolute;inset:0;z-index:-1;pointer-events:none;backg
 .wall .glow{background:radial-gradient(440px circle at var(--mx) var(--my),hsl(calc(14 + var(--hue) * 2.4) 75% 62% / .5),hsl(calc(40 + var(--hue) * 2.4) 70% 65% / .18) 45%,transparent 70%)}
 :root[data-theme="dark"] .wall .glow{background:radial-gradient(440px circle at var(--mx) var(--my),hsl(calc(14 + var(--hue) * 2.4) 70% 55% / .35),transparent 70%)}
 .wall .glow,:root[data-theme="dark"] .wall .glow{--c:color-mix(in srgb,var(--accent) calc(100% - var(--mx)),var(--accent2));background:radial-gradient(460px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 45%,transparent),color-mix(in srgb,var(--accent3) 16%,transparent) 45%,transparent 70%)}
+
+/* ===== v7: cleaner hero wallpaper ===== */
+header.hero .wall{background:linear-gradient(135deg,var(--tint-a) 0%,var(--paper) 45%,var(--tint-b) 100%)}
+.wall i{filter:blur(60px)}
+.wall .b1{width:420px;height:420px;left:62%;top:8%;opacity:.32;background:radial-gradient(circle,var(--accent),transparent 70%);filter:blur(30px)}
+.wall .b2{width:380px;height:380px;left:2%;top:45%;opacity:.28;background:radial-gradient(circle,var(--accent2),transparent 70%);filter:blur(30px)}
+.wall .b3{width:320px;height:320px;left:38%;top:-6%;opacity:.3;background:radial-gradient(circle,var(--accent3),transparent 70%);filter:blur(30px)}
+.wall .dots{inset:0;border-radius:0;filter:none;opacity:1;animation:none;background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 14%,transparent) 1.1px,transparent 1.6px);background-size:24px 24px;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
+.wall .dots.lit{background-image:radial-gradient(circle,var(--accent) 1.6px,transparent 2.2px);-webkit-mask-image:radial-gradient(220px circle at var(--mx) var(--my),#000 0%,rgba(0,0,0,.5) 45%,transparent 75%);mask-image:radial-gradient(220px circle at var(--mx) var(--my),#000 0%,rgba(0,0,0,.5) 45%,transparent 75%)}
+.wall .glow,:root[data-theme="dark"] .wall .glow{background:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.titleblock{background:none;backdrop-filter:none;border-radius:0;padding:0}
