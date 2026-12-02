@@ -8,22 +8,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=4">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div id="progress" aria-hidden="true"></div>
 
 <nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="me" href="#top">Prabvir Grewal</a>
     <ul>
-      <li><a href="#demo">Lab</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#upcoming">Upcoming</a></li>
-      <li><a href="#workshop">Workshop</a></li>
-      <li><a href="#awards">Awards</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#demo">Lab</a></li>
+      <li><a href="#upcoming">Upcoming</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#awards">Awards</a></li>
     </ul>
     <div class="right">
       <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme">◐</button>
@@ -32,7 +33,7 @@
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#demo">Interactive lab</a><a href="#projects">Projects</a><a href="#upcoming">Upcoming</a><a href="#workshop">Workshop</a><a href="#awards">Awards</a><a href="#leadership">Leadership</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#demo">Interactive lab</a><a href="#upcoming">Upcoming</a><a href="#learning">Personal learning</a><a href="#awards">Awards</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -41,8 +42,8 @@
     <div>
       <p class="status">Open to co-op &amp; summer 2027 roles</p>
       <p class="tag">Automation Systems Engineering Student · McMaster University</p>
-      <h1>I build robots, circuits and <span>control systems.</span></h1>
-      <p class="lede">I'm a second-year Automation Systems Engineering student in Hamilton. I captained a VEX robotics team to the 2023 VEX World Championship in Dallas, and I like the part of engineering where code meets hardware.</p>
+      <h1>I build <span class="rot"><span id="rot">robots</span></span><br>that work in the real world.</h1>
+      <p class="lede">I'm Prabvir, a second-year Automation Systems Engineering student at McMaster who loves the moment code makes hardware move. I captained VEX team 1104V from 8th place at our first event to the 2023 World Championship in Dallas, then spent the next years teaching kids to code robots and refereeing VEX IQ. Right now I'm learning PLCs and process control, and building small versions of factory automation at my desk. Off the clock, I help run events for McMaster's bhangra club.</p>
       <div class="btns">
         <a class="btn primary" href="#contact">Let's talk</a>
         <a class="btn" href="#projects">See projects</a>
@@ -60,75 +61,38 @@
   </div>
 </header>
 
-<div class="band" aria-label="Highlights">
-  <div class="wrap">
-    <div class="cell"><span class="stat">Worlds</span><small>2023 VEX Robotics World Championship, Dallas</small></div>
-    <div class="cell"><span class="stat">11th</span><small>in our division at Worlds</small></div>
-    <div class="cell"><span class="stat">11/71</span><small>Ontario teams in VEX skills</small></div>
-    <div class="cell"><span class="stat">4</span><small>robot redesigns in one season</small></div>
-    <div class="cell"><span class="stat">3</span><small>seasons refereeing VEX IQ</small></div>
-  </div>
-</div>
-
 <main id="main">
 
-<section id="demo" class="first">
+<section id="experience" class="first tint-a">
   <div class="wrap">
-    <div class="sec-head"><h2>Interactive lab</h2></div>
-    <p class="lead-p" style="margin-bottom:22px;max-width:72ch">Don't just read about what I've learned. Try it. Run a conveyor with real PLC ladder logic, or tune the PID controller behind my VEX flywheel.</p>
-    <div class="tabs lab reveal">
-      <div role="tablist" aria-label="Interactive lab">
-        <button role="tab" id="t-plc" aria-controls="p-plc" aria-selected="true"><span class="tab-n">01</span>PLC conveyor</button>
-        <button role="tab" id="t-pid" aria-controls="p-pid" aria-selected="false" tabindex="-1"><span class="tab-n">02</span>PID flywheel</button>
-      </div>
-      <div role="tabpanel" id="p-plc" aria-labelledby="t-plc" tabindex="0">
-        <div class="plc">
-          <div class="ladder">
-            <div class="panel-h"><span>Ladder logic · scanning every 10 ms</span><span class="scan" id="scanLed" aria-hidden="true"></span></div>
-            <div class="ladder-scroll"><svg id="ladder" viewBox="0 0 590 365" role="img" aria-label="Ladder logic diagram for a conveyor with start, stop, a photo-eye and a box counter"></svg></div>
-          </div>
-          <div class="machine">
-            <div class="panel-h"><span>Conveyor line</span><span id="plcState">STOPPED</span></div>
-            <canvas id="conveyor" aria-label="Animated conveyor belt carrying boxes past a photo-eye"></canvas>
-            <div class="hmi">
-              <button type="button" class="pb go" id="btnStart" aria-label="Start button, press and release">START</button>
-              <button type="button" class="pb halt" id="btnStop" aria-label="Stop button, press and release">STOP</button>
-              <div class="lamps"><span class="lamp g" id="lampRun">RUN</span><span class="lamp r on" id="lampStop">STOP</span></div>
-              <div class="count"><small>Boxes counted</small><b id="cnt">0</b><button type="button" class="chipbtn" id="btnRes">Reset</button></div>
-            </div>
-            <p class="explain" id="plcExplain" aria-live="polite"></p>
-          </div>
-        </div>
-        <p class="tag" style="margin-top:12px">Green = contact closed or wire powered. The START and STOP buttons are momentary, like real push buttons: tap START once and see what keeps the motor running.</p>
-      </div>
-      <div role="tabpanel" id="p-pid" aria-labelledby="t-pid" tabindex="0" hidden>
-        <p style="max-width:72ch">Our VEX shooter needed its flywheel to hold a steady speed, even after every shot slowed it down. Drag the sliders to tune the PID controller, then watch what happens when a disc is fired at 3 seconds.</p>
-        <div class="pid">
-      <div class="plot">
-        <canvas id="pidCanvas" role="img" aria-label="Chart of flywheel speed over time compared to the target speed"></canvas>
-        <div class="legend"><span><i style="background:var(--muted)"></i>Target 2400 RPM</span><span><i style="background:var(--accent)"></i>Flywheel speed</span><span><i style="background:var(--good)"></i>Motor voltage (0–12 V)</span></div>
-      </div>
-      <div class="ctrl">
-        <div class="presets" role="group" aria-label="Presets">
-          <button class="chipbtn" type="button" data-p="10,0,0">P only</button>
-          <button class="chipbtn" type="button" data-p="5,80,0">Too much I</button>
-          <button class="chipbtn" type="button" data-p="8,20,4" aria-pressed="true">Tuned</button>
-        </div>
-        <div><label for="kp">Kp (proportional) <output id="kpo"></output></label><input id="kp" type="range" min="0" max="30" step="0.5" value="8"></div>
-        <div><label for="ki">Ki (integral) <output id="kio"></output></label><input id="ki" type="range" min="0" max="100" step="1" value="20"></div>
-        <div><label for="kd">Kd (derivative) <output id="kdo"></output></label><input id="kd" type="range" min="0" max="10" step="0.25" value="4"></div>
-        <div class="metrics" aria-live="polite">
-          <div><small>Overshoot</small><b id="mOs">–</b></div>
-          <div><small>Settling time</small><b id="mSt">–</b></div>
-          <div><small>Speed at 2.9 s</small><b id="mSs">–</b></div>
-          <div><small>Recovery after shot</small><b id="mRc">–</b></div>
-        </div>
-        <p class="verdict" id="verdict"></p>
-      </div>
+    <div class="sec-head"><h2>Experience</h2></div>
+    <p class="lead-p" style="margin-bottom:22px">Tap a role to open it.</p>
+    <div class="xp">
+      <details class="xp-item reveal">
+        <summary><span class="xp-dot c2" aria-hidden="true"></span><div class="xp-t"><span class="when">May – Aug 2026</span><h3>Sales Associate Team Lead, Seasonal · Canadian Tire</h3><p class="tag">Led a 3-person seasonal team</p></div><span class="xp-plus" aria-hidden="true"></span></summary>
+        <ul><li>Planned and assigned daily tasks for a 3-person seasonal team so every shift ran smoothly.</li><li>Served customers on the sales floor while keeping the department stocked and organized.</li></ul>
+      </details>
+      <details class="xp-item reveal">
+        <summary><span class="xp-dot c3" aria-hidden="true"></span><div class="xp-t"><span class="when">Feb – Dec 2024</span><h3>STEM Mentor &amp; Instructor · Brampton Robotics</h3><p class="tag">Taught 10–15 students, ages 8–13</p></div><span class="xp-plus" aria-hidden="true"></span></summary>
+        <ul><li>Taught students to build and program VEX and LEGO robots in C++ over 11 months.</li><li>Ran weekly design challenges; <b>3 students</b> went on to compete at Provincials and the VEX World Championship.</li></ul>
+      </details>
+      <details class="xp-item reveal" open>
+        <summary><span class="xp-dot" aria-hidden="true"></span><div class="xp-t"><span class="when">Feb 2022 – Mar 2023</span><h3>Team Captain &amp; Programmer · VEX Robotics Team 1104V</h3><p class="tag">From 8th place to the World Championship</p></div><span class="xp-plus" aria-hidden="true"></span></summary>
+        <ul>
+          <li>Led a 4-person team through <b>4 robot redesigns</b> in one season to the <b>2023 VEX World Championship</b> in Dallas, placing 11th in our division.</li>
+          <li>Programmed a C++ controller that keeps the disc-launching flywheel at a steady speed so every shot lands the same; the take-back-half method improved flywheel performance by <b>nearly 20%</b>.</li>
+          <li>Wrote a self-driving start-of-match routine that scored a roller every match: 10 points, about <b>15%</b> of a typical 60–70 point score.</li>
+          <li>Raised our driver skills score from 126 to 142, placing in the <b>top 16%</b> of 71 Ontario teams to qualify for Provincials.</li>
+          <li>Built a Google Sheets scouting system that turned rivals' match data into a ranked alliance shortlist, and kept a <b>141-page engineering notebook</b>.</li>
+        </ul>
+        <a class="more" href="projects/vex-spin-up.html">Read the full VEX case study →</a>
+      </details>
     </div>
-    <p class="tag" style="margin-top:10px">Model: 12 V motor with electrical and flywheel lag, anti-windup on the integral. A shot drops speed by 30%.</p>
-      </div>
-    </div>
+    <h3 class="xp-sub">Education</h3>
+    <ul class="tl">
+      <li><div class="when">2025 – present</div><div><h3>McMaster University</h3><p>BTech, Automation Systems Engineering Technology. Courses include Instrumentation &amp; Process Control, PLC Programming, Object-Oriented Programming, CAD for Design and Systems Engineering Fundamentals.</p></div></li>
+      <li><div class="when">2021 – 2025</div><div><h3>Chinguacousy Secondary School</h3><p>High School Diploma with Honours, Regional SciTech Program. Took manufacturing and computer engineering.</p></div></li>
+    </ul>
   </div>
 </section>
 
@@ -210,6 +174,69 @@ return in(a) &lt; out(b) &amp;&amp; in(b) &lt; out(a);</pre>
   </div>
 </section>
 
+<section id="demo" class="tint-b">
+  <div class="wrap">
+    <div class="sec-head"><h2>Interactive lab</h2></div>
+    <p class="lead-p" style="margin-bottom:22px;max-width:72ch">Don't just read about what I've learned. Try it. Run a conveyor with real PLC ladder logic, or tune the PID controller behind my VEX flywheel.</p>
+    <div class="tabs lab reveal">
+      <div role="tablist" aria-label="Interactive lab">
+        <button role="tab" id="t-plc" aria-controls="p-plc" aria-selected="true"><span class="tab-n">01</span>PLC conveyor</button>
+        <button role="tab" id="t-pid" aria-controls="p-pid" aria-selected="false" tabindex="-1"><span class="tab-n">02</span>PID flywheel</button>
+      </div>
+      <div role="tabpanel" id="p-plc" aria-labelledby="t-plc" tabindex="0">
+        <div class="plc">
+          <div class="ladder">
+            <div class="panel-h"><span>Ladder logic · scanning every 10 ms</span><span class="scan" id="scanLed" aria-hidden="true"></span></div>
+            <div class="ladder-scroll"><svg id="ladder" viewBox="0 0 590 365" role="img" aria-label="Ladder logic diagram for a conveyor with start, stop, a photo-eye and a box counter"></svg></div>
+          </div>
+          <div class="machine">
+            <div class="panel-h"><span>Conveyor line</span><span id="plcState">STOPPED</span></div>
+            <canvas id="conveyor" aria-label="Animated conveyor belt carrying boxes past a photo-eye"></canvas>
+            <div class="hmi">
+              <button type="button" class="pb go" id="btnStart" aria-label="Start button, press and release">START</button>
+              <button type="button" class="pb halt" id="btnStop" aria-label="Stop button, press and release">STOP</button>
+              <div class="lamps"><span class="lamp g" id="lampRun">RUN</span><span class="lamp r on" id="lampStop">STOP</span></div>
+              <div class="count"><small>Boxes counted</small><b id="cnt">0</b><button type="button" class="chipbtn" id="btnRes">Reset</button></div>
+            </div>
+            <p class="explain" id="plcExplain" aria-live="polite"></p>
+          </div>
+        </div>
+        <p class="tag" style="margin-top:12px">Green = contact closed or wire powered. The START and STOP buttons are momentary, like real push buttons: tap START once and see what keeps the motor running.</p>
+      </div>
+      <div role="tabpanel" id="p-pid" aria-labelledby="t-pid" tabindex="0" hidden>
+        <p style="max-width:72ch">Our VEX shooter needed its flywheel to hold a steady speed, even after every shot slowed it down. Drag the sliders to tune the PID controller, then watch what happens when a disc is fired at 3 seconds.</p>
+        <div class="pid">
+      <div class="plot">
+        <canvas id="pidCanvas" role="img" aria-label="Chart of flywheel speed over time compared to the target speed"></canvas>
+        <div class="legend"><span><i style="background:var(--muted)"></i>Target 2400 RPM</span><span><i style="background:var(--accent)"></i>Flywheel speed</span><span><i style="background:var(--good)"></i>Motor voltage (0–12 V)</span></div>
+      </div>
+      <div class="ctrl">
+        <div class="presets" role="group" aria-label="Presets">
+          <button class="chipbtn" type="button" data-p="10,0,0">P only</button>
+          <button class="chipbtn" type="button" data-p="5,80,0">Too much I</button>
+          <button class="chipbtn" type="button" data-p="8,20,4" aria-pressed="true">Tuned</button>
+        </div>
+        <div><label for="kp">Kp (proportional) <output id="kpo"></output></label><input id="kp" type="range" min="0" max="30" step="0.5" value="8"></div>
+        <div><label for="ki">Ki (integral) <output id="kio"></output></label><input id="ki" type="range" min="0" max="100" step="1" value="20"></div>
+        <div><label for="kd">Kd (derivative) <output id="kdo"></output></label><input id="kd" type="range" min="0" max="10" step="0.25" value="4"></div>
+        <div class="metrics" aria-live="polite">
+          <div><small>Overshoot</small><b id="mOs">–</b></div>
+          <div><small>Settling time</small><b id="mSt">–</b></div>
+          <div><small>Speed at 2.9 s</small><b id="mSs">–</b></div>
+          <div><small>Recovery after shot</small><b id="mRc">–</b></div>
+        </div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+    </div>
+    <p class="tag" style="margin-top:10px">Model: 12 V motor with electrical and flywheel lag, anti-windup on the integral. A shot drops speed by 30%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+
 <section id="upcoming">
   <div class="wrap">
     <div class="sec-head"><h2>Coming soon: two new builds</h2></div>
@@ -288,12 +315,12 @@ return in(a) &lt; out(b) &amp;&amp; in(b) &lt; out(a);</pre>
   </div>
 </section>
 
-<section id="workshop">
+<section id="learning" class="tint-a">
   <div class="wrap">
-    <div class="sec-head"><h2>Inside my workshop</h2></div>
+    <div class="sec-head"><h2>Personal learning</h2></div>
     <p class="lead-p" style="margin-bottom:22px;max-width:70ch">What I'm building right now, what I want to learn next, and what my experiences have taught me so far.</p>
     <div class="tabs reveal">
-      <div role="tablist" aria-label="Workshop">
+      <div role="tablist" aria-label="Personal learning">
         <button role="tab" id="t-now" aria-controls="p-now" aria-selected="true"><span class="tab-n">A</span>Now building</button>
         <button role="tab" id="t-learn" aria-controls="p-learn" aria-selected="false" tabindex="-1"><span class="tab-n">B</span>Learning next</button>
         <button role="tab" id="t-lessons" aria-controls="p-lessons" aria-selected="false" tabindex="-1"><span class="tab-n">C</span>Lessons learned</button>
@@ -397,10 +424,21 @@ return in(a) &lt; out(b) &amp;&amp; in(b) &lt; out(a);</pre>
       <div class="card reveal"><p class="tag">Sep 2025 – Apr 2026</p><h3>First-Year Rep, McMaster Punjabi Association</h3><p>Represented first-year students, gathered feedback and shared it with the executive team.</p></div>
       <div class="card reveal"><p class="tag">2021 – 2023</p><h3>FRC Mechanical Co-Lead</h3><p>One of three mechanical leads on a FIRST Robotics Competition team.</p></div>
     </div>
+    <div class="otc reveal">
+      <div>
+        <p class="tag">Off the clock</p>
+        <h3>A little more about me</h3>
+        <div class="chips big"><span>Bhangra</span><span>Brampton raised</span><span>English · Punjabi · Hindi · French</span><span>Robot referee</span></div>
+      </div>
+      <div class="fact">
+        <p class="fact-q" id="fact" aria-live="polite">Our VEX engineering notebook reached 141 pages in one season.</p>
+        <button type="button" class="chipbtn" id="factBtn">Another fun fact ↻</button>
+      </div>
+    </div>
   </div>
 </section>
 
-<section id="skills">
+<section id="skills" class="tint-b">
   <div class="wrap">
     <div class="sec-head"><h2>Skills</h2></div>
     <div class="skills">
@@ -413,17 +451,6 @@ return in(a) &lt; out(b) &amp;&amp; in(b) &lt; out(a);</pre>
   </div>
 </section>
 
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head"><h2>Experience &amp; education</h2></div>
-    <ul class="tl">
-      <li><div class="when">2025 – present</div><div><h3>McMaster University</h3><p>BTech, Automation Systems Engineering Technology. Courses include PLC Programming, Instrumentation &amp; Control, Electricity &amp; Electronics II, CAD for Design, Systems Engineering Fundamentals and Object-Oriented Programming.</p></div></li>
-      <li><div class="when">May – Aug 2026</div><div><h3>Sales Associate Team Lead, Seasonal · Canadian Tire</h3><p>Led a 3-person seasonal team, planning and assigning daily tasks, while also serving customers on the sales floor.</p></div></li>
-      <li><div class="when">Feb – Dec 2024</div><div><h3>STEM Mentor &amp; Instructor · Brampton Robotics</h3><p>Taught 10–15 students ages 8–13 to build and code VEX and LEGO robots in C++. Ran weekly design challenges, and 3 students went on to compete at Provincials and the VEX World Championship.</p></div></li>
-      <li><div class="when">2021 – 2025</div><div><h3>Chinguacousy Secondary School</h3><p>High School Diploma with Honours, Regional SciTech Program. Took manufacturing and computer engineering.</p></div></li>
-    </ul>
-  </div>
-</section>
 </main>
 
 <section class="contact" id="contact" aria-labelledby="contact-h">
@@ -475,6 +502,16 @@ mb.addEventListener('click',()=>{const o=mm.classList.toggle('open');mb.setAttri
 mm.addEventListener('click',e=>{if(e.target.tagName==='A'){mm.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
 /* reveal */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(el=>io.observe(el))}else $$('.reveal').forEach(el=>el.classList.add('in'));
+
+
+/* rotating hero word */
+(function(){const el=$('#rot');if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const w=['robots','PLC logic','circuits','control loops'];let i=0;setInterval(()=>{el.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;el.textContent=w[i];el.classList.remove('out')},300)},2600)})();
+/* fun facts */
+(function(){const f=$('#fact'),b=$('#factBtn');if(!b)return;const facts=['Our VEX engineering notebook reached 141 pages in one season.','We rebuilt our VEX robot 4 times in one season, and the last one went to Worlds.','I have refereed three different VEX IQ games: Slapshot, Full Volume and Rapid Relay.','I speak English, Punjabi and Hindi fluently, plus working French.','The 2023 VEX World Championship is the largest robotics competition in the world, and we were there.','My line-following robot checks for obstacles every 60 ms.'];let i=0;b.addEventListener('click',()=>{i=(i+1)%facts.length;f.classList.add('out');setTimeout(()=>{f.textContent=facts[i];f.classList.remove('out')},200)})})();
+/* scroll progress + active nav */
+(function(){const bar=$('#progress');const links=$$('nav.top ul a');const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const on=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let cur=null;secs.forEach(sx=>{if(sx.getBoundingClientRect().top<120)cur=sx.id});links.forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})};
+addEventListener('scroll',on,{passive:true});on()})();
 
 /* tabs (scoped per tablist) */
 $$('[role=tablist]').forEach(list=>{
