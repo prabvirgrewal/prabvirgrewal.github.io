@@ -655,3 +655,11 @@ header.hero .wall{background:linear-gradient(135deg,var(--tint-a) 0%,var(--paper
 .wall .dots.lit{background-image:radial-gradient(circle,var(--accent) 1.6px,transparent 2.2px);-webkit-mask-image:radial-gradient(220px circle at var(--mx) var(--my),#000 0%,rgba(0,0,0,.5) 45%,transparent 75%);mask-image:radial-gradient(220px circle at var(--mx) var(--my),#000 0%,rgba(0,0,0,.5) 45%,transparent 75%)}
 .wall .glow,:root[data-theme="dark"] .wall .glow{background:radial-gradient(380px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
 .titleblock{background:none;backdrop-filter:none;border-radius:0;padding:0}
+
+/* ===== v8: deep blue accent instead of orange ===== */
+:root{--accent:#2A4E96;--tint-a:#F2F5FB}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#86A8EC;--tint-a:#14171E}}
+:root[data-theme="dark"]{--accent:#86A8EC;--tint-a:#14171E}
+:root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .hire,:root[data-theme="dark"] .quick .wide{color:#10131A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .hire,:root:not([data-theme="light"]) .quick .wide{color:#10131A}}
+.wall .b3{background:radial-gradient(circle,#7FB2E5,transparent 70%)}
