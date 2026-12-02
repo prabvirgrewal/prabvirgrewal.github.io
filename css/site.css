@@ -663,3 +663,10 @@ header.hero .wall{background:linear-gradient(135deg,var(--tint-a) 0%,var(--paper
 :root[data-theme="dark"] .btn.primary,:root[data-theme="dark"] .hire,:root[data-theme="dark"] .quick .wide{color:#10131A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary,:root:not([data-theme="light"]) .hire,:root:not([data-theme="light"]) .quick .wide{color:#10131A}}
 .wall .b3{background:radial-gradient(circle,#7FB2E5,transparent 70%)}
+
+/* ===== v9: warm sand background (light mode) ===== */
+:root{--paper:#F1ECE3;--tint-a:#EAE3D7;--tint-b:#E6EAE2;--panel:#FBF8F3;--rule:#DFD6C7;--code:#ECE6DB}
+:root:not([data-theme="dark"]) header.hero .wall{background:linear-gradient(135deg,#ECE4D6,#F1ECE3 50%,#E5EAE2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--panel:#1A1A19;--rule:#2A2A28;--code:#181817}:root:not([data-theme="light"]) header.hero .wall{background:linear-gradient(135deg,var(--tint-a),var(--paper) 45%,var(--tint-b))}}
+:root[data-theme="dark"]{--paper:#121211;--panel:#1A1A19;--rule:#2A2A28;--code:#181817}
+:root[data-theme="dark"] header.hero .wall{background:linear-gradient(135deg,var(--tint-a),var(--paper) 45%,var(--tint-b))}
